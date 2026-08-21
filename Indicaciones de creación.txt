@@ -1,0 +1,43 @@
+Objetivos
+El objetivo de este proyecto, es crear una webapp, que montaré github para utilizarla. Esta webapp, creará miniaturas para YouTube. El resultado, lo dará en formato vertical y en formato horizontal. EL usuario ha proporciona una imagen inicial y el título o texto que poner y el programa, manteniendo la esencia de la imagen creará esa miniatura impactante para Youtube, tano para vídeos como para Shorts. EL programa añadirá algunos elementos para llamar la atención y hacer que destaque entre otras miniaturas. TAmbién podrá modificar la imagen de manera que sim hay personas éstas salgan sorprendidas, o señalando el texto, o ambas cosas. 
+Para ello detallo el funcionamiento:
+1 - Estética futurista y llamativa.
+2- La aplicación explicará brevemente el objetivo de la aplicación
+3 - La aplicación se adaptará automáticamente a si su usuario utiliza el móvil, tablet o portátil.
+4 - Inicialmente se pedirá al usuario la imagen base sobre la que trabajar. Se puede proporcionar arrastrando la imágen y dejándola, o buscando por el disco del ordenador o móvil.
+5 - Se le pedirá al usuario también el texto que ha de aparecer en la miniatura. Se ofrecerá la opción me diante una casill seleccionable, que la aplicación pueda optimizar el texto, para que éste sea más impactante y enganche más.
+6 - Ha de haber desplegable para elegir diferentes tipos de letra (ha de haber un mínimo de 20 tipos de letra diferentes entre ellas. Si no se elige, la aplicación eligirá la que crea más adecuada. 
+7 - Ha de haber un desplegable con una amplia paleta dec olores a elegir para el texto. Si no se selecciona ningún color, será la aplicación la que eligirá aquel color que pueda impactar más en la miniatura.
+8 - Habrá un botón para iniciar la generación. Al acabar la generación, la aplicación, mostrará los resultados creados. Cada resultado (vertical y horizontal), mostrará una casilla seleccionable que permitirá realizar diferentes opciones. Estas opciones serán: descargar(solo la imagen seleccionada), Rehacer (solo la imagen seleccionada). Retocar (solo la imagen seleccionada). En el caso de escoger la tercera opción (retocar) Aparecerá un cuadro de texto, en el que el usuario escribirá aquellos aspectos que hay que retocar, dejando el resto intacto.
+9 - Una vez retocado o rehecho la miniatura dar la opción de descargar la imagen. Dar 3 o 4 formatos de imagen diferente a elegir. Se podrá elegir más de un formato de imagen a descargar.
+10 - El nombre del archivo, será: "Miniatura -" +  el texto que aparece en la  imagen, con la extensión del formato elegido.
+11 - Siempre dar la opción de empezar de nuevo con un botón. Al apretar ese botón salir advertencia de que si continua se perderá el trabajo realizado. Si acepta, volver al principio de la aplicación. Si rechaza, continuar allí donde lo había dejado. 
+12 - Al salir de la página/aplicación, avisar de que se perderá el trabajo realizado. Si continúa salir de la aplicación.
+
+Antes de hacer nada revisa las instrucciones e indicame si se puede realizar alguna mejora, o hay algún aspecto que no he tenido en cuenta y que pueda mejorar la aplicación. Si hay alguna duda, pregunta. 
+
+Si todo está correcto, dímelo para que te dé el permiso para que empieces a trabajar.
+
+MEJORAS PROPUESTAS E INCORPORADAS
+Incorpora las siguientes mejoras:
+· muestra dos resultados independientes.
+· Añade zonas seguras
+· Permitir elegir el protagonismo del texto
+· Incluir varios estilos visuales predefinidos
+· No quiero que la aplicación utilice IA, ni bases de datos...
+· Usar botones visibles en cada resultado para “Descargar”, “Rehacer” y “Retocar.
+· Mostrar el progreso de la generación y mensajes claros si falla la conexión o la imagen no es válida.
+· Antes de generar, comprobar resolución, formato y tamaño de la imagen. La definición de salida ha de ser en 4k.
+· Permitir recolocar y recortar la imagen base antes de enviarla.
+· Añadir una vista previa del texto, color y tipografía.
+· Ofrecer formatos PNG, JPG y WebP
+· Limpiar automáticamente el nombre del archivo para eliminar caracteres no permitidos.
+· Guardar temporalmente el trabajo en el navegador. Así, una recarga accidental no obliga necesariamente a empezar de cero.
+· Añadir accesibilidad: buen contraste, navegación mediante teclado, etiquetas comprensibles y botones suficientemente grandes para móvil.
+· Informar al usuario sobre privacidad, almacenamiento y tratamiento de las imágenes.
+· Solicitar que el usuario tenga derecho a utilizar las imágenes y consentimiento para modificar el rostro de las personas representadas.
+
+Ya he añadido todo aquello que me ha parecido interesante. TAmbién hay alguna cosa más que aantes he olvidado. 
+
+Si hay alguna duda, pregunta. 
+Si todo está correcto, dímelo para que te dé el permiso para que empieces a trabajar.
