@@ -20,5 +20,6 @@ test("muestra el estudio de miniaturas local", async () => {
   assert.match(html, /3840 × 2160/);
   assert.match(html, /2160 × 3840/);
   assert.match(html, /Generar miniaturas 4K/);
+  assert.equal((html.match(/<option>Yellowtail<\/option>/g) ?? []).length, 2);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });

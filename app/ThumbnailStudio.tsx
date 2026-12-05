@@ -10,8 +10,10 @@ type TextEffect = "outline" | "shadow" | "plate" | "glow";
 const FONTS = [
   "Automática", "Impact", "Arial Black", "Trebuchet MS", "Verdana", "Arial", "Georgia", "Times New Roman",
   "Courier New", "Tahoma", "Palatino Linotype", "Lucida Console", "Franklin Gothic Medium", "Gill Sans",
-  "Century Gothic", "Bookman Old Style", "Candara", "Calibri", "Cambria", "Rockwell", "Copperplate", "Brush Script MT"
+  "Century Gothic", "Bookman Old Style", "Candara", "Calibri", "Cambria", "Rockwell", "Copperplate", "Brush Script MT", "Yellowtail"
 ];
+
+const YELLOWTAIL_CANVAS_FONT = '900 80px "Yellowtail"';
 
 const STYLES = [
   { id: "future", name: "Futurista", desc: "Brillo eléctrico", colors: ["#635bff", "#d9ff43"] },
@@ -236,12 +238,23 @@ export default function ThumbnailStudio() {
 
   useEffect(() => {
     if (!image) return;
-    if (draftCanvas.current) drawThumbnail(draftCanvas.current, image, renderOptions("horizontal"));
-    if (draftVerticalCanvas.current) drawThumbnail(draftVerticalCanvas.current, image, renderOptions("vertical"));
-    if (horizontalCanvas.current) drawThumbnail(horizontalCanvas.current, image, renderOptions("horizontal"));
-    if (verticalCanvas.current) drawThumbnail(verticalCanvas.current, image, renderOptions("vertical"));
-    if (editAspect && editCanvas.current) drawThumbnail(editCanvas.current, image, renderOptions(editAspect));
-  }, [image, renderOptions, generated, editAspect]);
+    let cancelled = false;
+    const paint = () => {
+      if (cancelled) return;
+      if (draftCanvas.current) drawThumbnail(draftCanvas.current, image, renderOptions("horizontal"));
+      if (draftVerticalCanvas.current) drawThumbnail(draftVerticalCanvas.current, image, renderOptions("vertical"));
+      if (horizontalCanvas.current) drawThumbnail(horizontalCanvas.current, image, renderOptions("horizontal"));
+      if (verticalCanvas.current) drawThumbnail(verticalCanvas.current, image, renderOptions("vertical"));
+      if (editAspect && editCanvas.current) drawThumbnail(editCanvas.current, image, renderOptions(editAspect));
+    };
+    if (font === "Yellowtail" || font2 === "Yellowtail") {
+      // Canvas does not repaint when a web font finishes loading.
+      void document.fonts.load(YELLOWTAIL_CANVAS_FONT).then(paint, paint);
+    } else {
+      paint();
+    }
+    return () => { cancelled = true; };
+  }, [image, renderOptions, generated, editAspect, font, font2]);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => { if (imageSrc || title || title2) { event.preventDefault(); event.returnValue = ""; } };
@@ -296,9 +309,19 @@ export default function ThumbnailStudio() {
     if (!downloadAspect || !image) return;
     setMessage("Creando los archivos 4K en tu dispositivo…");
     try {
+      const options = renderOptions(downloadAspect);
+      if (options.font === "Yellowtail" || options.font2 === "Yellowtail") {
+        try {
+          const faces = await document.fonts.load(YELLOWTAIL_CANVAS_FONT);
+          if (!faces.length) throw new Error("font unavailable");
+        } catch {
+          setError("No se ha podido cargar Yellowtail. Recarga la página y vuelve a intentar la descarga.");
+          return;
+        }
+      }
       for (const format of formats) {
         const canvas = document.createElement("canvas");
-        drawThumbnail(canvas, image, { ...renderOptions(downloadAspect), exportScale: true });
+        drawThumbnail(canvas, image, { ...options, exportScale: true });
         const mime = `image/${format}`; const blob = await canvasBlob(canvas, mime, format === "jpeg" ? .94 : 1);
         if (!blob) throw new Error("export");
         const link = document.createElement("a"); link.href = URL.createObjectURL(blob);

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Yellowtail";
+  src: url("./fonts/Yellowtail-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root{--ink:#0b1020;--muted:#687083;--line:#dce0e8;--lime:#d9ff43;--blue:#635bff;--paper:#f1f3f6;--white:#fff;--danger:#b82c3b;--success:#247348}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(99,91,255,.28);outline-offset:2px}.app-shell{min-height:100vh;background:radial-gradient(circle at 88% 8%,rgba(99,91,255,.13),transparent 22%),linear-gradient(#fafafd 0,#f1f3f6 52%,#e9ecf1 100%)}
 .topbar{height:76px;max-width:1240px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(12,16,32,.1)}.brand{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:-.045em}.brand>span:last-child>span{color:var(--blue)}.brand-mark{width:36px;height:36px;display:grid;place-items:center;color:#fff;background:var(--ink);border-radius:9px;font-size:12px;letter-spacing:-.08em;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--lime)}.header-actions{display:flex;align-items:center;gap:14px}.local-badge{color:#475044;font-size:10px;font-weight:900;letter-spacing:.11em;display:flex;align-items:center;gap:8px}.local-badge>span{width:8px;height:8px;background:#77b92e;border-radius:50%;box-shadow:0 0 0 4px rgba(119,185,46,.12)}.reset-link{border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:800;color:#5f6574;min-height:44px}.back-button{min-height:42px;padding:0 15px;border:1px solid #cfd3dd;border-radius:10px;background:#fff;color:var(--ink);font-size:11px;font-weight:900}.back-button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}.back-button:disabled{opacity:.38;cursor:not-allowed;background:#f1f2f5}
